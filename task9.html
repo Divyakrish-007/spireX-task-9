@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Background Color Changer</title>
+
+    <style>
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Main Container */
+        .container {
+            background-color: white;
+            width: 100%;
+            max-width: 550px;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .description {
+            color: #777;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Color Display */
+        .color-display {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 18px;
+            color: #333;
+        }
+
+        #colorName {
+            font-weight: bold;
+            color: #5b4bdb;
+        }
+
+        /* Buttons */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+            opacity: 0.85;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .red {
+            background-color: #e74c3c;
+        }
+
+        .green {
+            background-color: #27ae60;
+        }
+
+        .blue {
+            background-color: #3498db;
+        }
+
+        .yellow {
+            background-color: #f1c40f;
+            color: #333;
+        }
+
+        .reset {
+            background-color: #555;
+        }
+
+        .random {
+            background-color: #8e44ad;
+        }
+
+        /* Footer */
+        .footer {
+            color: #999;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            button {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎨 Background Color Changer</h1>
+
+        <p class="description">
+            Click any button below to change the background color!
+        </p>
+
+        <!-- Selected Color -->
+        <div class="color-display">
+            Selected Color:
+            <span id="colorName">Default</span>
+        </div>
+
+        <!-- Color Buttons -->
+        <div class="button-container">
+
+            <button class="red" data-color="Red">
+                Red
+            </button>
+
+            <button class="green" data-color="Green">
+                Green
+            </button>
+
+            <button class="blue" data-color="Blue">
+                Blue
+            </button>
+
+            <button class="yellow" data-color="Yellow">
+                Yellow
+            </button>
+
+        </div>
+
+        <!-- Reset and Random Buttons -->
+        <div class="button-container">
+
+            <button class="reset" id="resetBtn">
+                Reset
+            </button>
+
+            <button class="random" id="randomBtn">
+                Random Color
+            </button>
+
+        </div>
+
+        <p class="footer">
+            Built with HTML, CSS & JavaScript
+        </p>
+
+    </div>
+
+    <script>
+
+        // Get HTML Elements
+        const colorName = document.getElementById("colorName");
+        const resetBtn = document.getElementById("resetBtn");
+        const randomBtn = document.getElementById("randomBtn");
+
+        // Store Original Background Color
+        const originalColor = "#f0f4ff";
+
+        // Get All Color Buttons
+        const colorButtons = document.querySelectorAll("[data-color]");
+
+        // Function to Change Background Color
+        function changeColor(color, name) {
+
+            document.body.style.backgroundColor = color;
+
+            colorName.textContent = name;
+
+        }
+
+        // Add Click Events to Color Buttons
+        colorButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const selectedColor = button.dataset.color;
+
+                changeColor(selectedColor.toLowerCase(), selectedColor);
+
+            });
+
+        });
+
+        // Reset Background Color
+        resetBtn.addEventListener("click", function() {
+
+            changeColor(originalColor, "Default");
+
+        });
+
+        // Generate Random Color
+        randomBtn.addEventListener("click", function() {
+
+            const randomColor = "#" + Math.floor(
+                Math.random() * 16777215
+            ).toString(16).padStart(6, "0");
+
+            changeColor(randomColor, randomColor.toUpperCase());
+
+        });
+
+    </script>
+
+</body>
+
+</html>
